@@ -1,4 +1,4 @@
-# this is done for Vituralpromt Wars for event just using single promt in antigravity
+# This is done for Vitural-promt Wars for event just using single promt in antigravity
 
 
 # VenueCore // FIFA World Cup 2026 Stadium Operations Platform
