@@ -1,3 +1,6 @@
+# this is done for Vituralpromt Wars for event just using single promt in antigravity
+
+
 # VenueCore // FIFA World Cup 2026 Stadium Operations Platform
 
 VENUECORE is a GenAI-enabled stadium operations and spectator experience dashboard. It utilizes grounded RAG accessibility guidance, operational radio log digests, and CCTV visual bottleneck copilot recommendations with a safety-gated Human-in-the-Loop workflow.
