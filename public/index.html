@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VENUECORE // FIFA World Cup 2026 Stadium Operations</title>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Top Navigation Header -->
+  <header class="app-header">
+    <div class="header-left">
+      <div class="logo-badge">
+        <span class="fifa-pill">FIFA 2026</span>
+        <span class="logo-text">VENUE<strong>CORE</strong></span>
+      </div>
+      <div class="stadium-badge">
+        <i data-lucide="map-pin"></i>
+        <span>BC Place, Vancouver</span>
+      </div>
+    </div>
+    
+    <div class="header-right">
+      <div id="api-status-pill" class="status-pill status-loading">
+        <div class="pulse-dot"></div>
+        <span id="api-status-text">Connecting...</span>
+      </div>
+      <div class="time-badge">
+        <i data-lucide="clock"></i>
+        <span id="live-time">12:30:00 PST</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Dashboard Grid -->
+  <main class="dashboard-grid">
+
+    <!-- Column 1: Mobile Fan Accessibility Companion Simulator -->
+    <section class="dashboard-col fan-simulator-container">
+      <div class="col-header">
+        <i data-lucide="smartphone" class="header-icon"></i>
+        <h2>Fan Accessibility Companion</h2>
+        <span class="subtitle">Mobile App Simulator</span>
+      </div>
+
+      <div class="phone-wrapper">
+        <div class="phone-screen">
+          <!-- Simulator Header -->
+          <div class="simulator-header">
+            <span class="carrier">VENUECORE RAG-GUIDE</span>
+            <div class="signal-icons">
+              <i data-lucide="signal" class="mini-icon"></i>
+              <i data-lucide="wifi" class="mini-icon"></i>
+              <i data-lucide="battery" class="mini-icon"></i>
+            </div>
+          </div>
+
+          <!-- Simulator App Body -->
+          <div class="app-body">
+            <div class="app-welcome">
+              <h3>Welcome to BC Place</h3>
+              <p>Tailored wayfinding & sensory assistance grounded in official venue databases.</p>
+            </div>
+
+            <!-- Accessibility Profile Settings -->
+            <div class="form-section">
+              <label class="input-label"><i data-lucide="user"></i> Accessibility Profile</label>
+              <select id="fan-profile" class="form-input">
+                <option value="Wheelchair User / Mobility Impaired">Wheelchair User / Mobility Impaired</option>
+                <option value="Sensory Processing Sensitive (Autism/ADHD)">Sensory Sensitive (Quiet Path & Ear defenders)</option>
+                <option value="Elderly Guest (No stairs, frequent seating)">Elderly Guest (Step-free, short walking)</option>
+                <option value="Family with Double Stroller">Family with Double Stroller</option>
+              </select>
+            </div>
+
+            <!-- Route Start/End Selection -->
+            <div class="form-row">
+              <div class="form-section half">
+                <label class="input-label">Start Gate</label>
+                <select id="fan-start" class="form-input">
+                  <option value="Gate E (Pacific Blvd)">Gate E (Pacific Blvd)</option>
+                  <option value="Gate A (Beatty St)">Gate A (Beatty St)</option>
+                  <option value="Gate C Plaza">Gate C Plaza</option>
+                </select>
+              </div>
+              <div class="form-section half">
+                <label class="input-label">Destination</label>
+                <select id="fan-dest" class="form-input">
+                  <option value="Section 214 (Wheelchair Seating Row)">Section 214 (Row WC)</option>
+                  <option value="Section 415 (Upper Concourse)">Section 415</option>
+                  <option value="Sensory Friendly Suite (Level 3 Suite 3-05)">Sensory Suite</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- Language Settings -->
+            <div class="form-section">
+              <label class="input-label"><i data-lucide="languages"></i> Preferred Language</label>
+              <select id="fan-lang" class="form-input">
+                <option value="EN">English</option>
+                <option value="ES">Español (Spanish)</option>
+                <option value="FR">Français (French)</option>
+                <option value="PT">Português (Portuguese)</option>
+              </select>
+            </div>
+
+            <button id="btn-get-route" class="btn-primary">
+              <i data-lucide="sparkles"></i>
+              <span>Generate AI Route Guidance</span>
+            </button>
+
+            <!-- RAG Route Output Container -->
+            <div class="route-output-box" id="route-output-box">
+              <div class="empty-state">
+                <i data-lucide="navigation"></i>
+                <p>Configure parameters and click "Generate AI Route Guidance" above.</p>
+              </div>
+            </div>
+            
+            <!-- Safe Gated Notice -->
+            <div class="safety-banner-mini">
+              <i data-lucide="shield-alert"></i>
+              <span>Official safety broadcast channels use pre-validated templates to prevent AI route confusion.</span>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Column 2: Control Room Command Dashboard -->
+    <section class="dashboard-col control-room-container">
+      <div class="col-header">
+        <i data-lucide="layout-dashboard" class="header-icon"></i>
+        <h2>Stadium Control Room Console</h2>
+        <span class="subtitle">Real-time Operations & Incident Management</span>
+      </div>
+
+      <!-- Live CCTV Feeds Grid -->
+      <div class="cctv-grid-wrapper">
+        <div class="section-title">
+          <i data-lucide="video"></i>
+          <h3>Live CCTV Streams (Visual Data Overlook)</h3>
+        </div>
+        <div class="cctv-grid" id="cctv-container">
+          <!-- Injected dynamically -->
+        </div>
+      </div>
+
+      <div class="ops-split-grid">
+        <!-- Live Radio Chatter Log Panel -->
+        <div class="panel radio-chatter-panel">
+          <div class="panel-header">
+            <div class="title-with-icon">
+              <i data-lucide="radio" class="text-accent"></i>
+              <h3>Radio Logs & Incident Stream</h3>
+            </div>
+            <button id="btn-digest-radio" class="btn-secondary btn-small">
+              <i data-lucide="brain"></i>
+              <span>Digest AI Ops Brief</span>
+            </button>
+          </div>
+
+          <!-- Log stream container -->
+          <div class="radio-logs-container" id="radio-logs-stream">
+            <!-- Injected dynamically -->
+          </div>
+
+          <!-- Simulation inputs for radio feed -->
+          <div class="log-simulator-inputs">
+            <h4>Simulate Radio Transmission</h4>
+            <div class="sim-row">
+              <select id="sim-channel" class="sim-input select">
+                <option value="SECURITY">Security</option>
+                <option value="GUEST_SERVICES">Guest Services</option>
+                <option value="FACILITIES">Facilities</option>
+                <option value="MEDICAL">Medical</option>
+              </select>
+              <input type="text" id="sim-sender" placeholder="Sender ID (e.g. SEC_CHIEF)" class="sim-input text">
+            </div>
+            <div class="sim-row">
+              <input type="text" id="sim-message" placeholder="Message text..." class="sim-input text full">
+              <button id="btn-send-sim" class="btn-accent">
+                <i data-lucide="send"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- AI Decision Support & Broadcast Console -->
+        <div class="panel decision-support-panel">
+          <div class="panel-header">
+            <div class="title-with-icon">
+              <i data-lucide="activity" class="text-warning"></i>
+              <h3>Decision Copilot & Operations Brief</h3>
+            </div>
+          </div>
+
+          <!-- Dynamic Operations Brief Panel -->
+          <div class="brief-box" id="brief-box">
+            <div class="empty-state">
+              <i data-lucide="file-text"></i>
+              <p>Click "Digest AI Ops Brief" to analyze radio log streams.</p>
+            </div>
+          </div>
+
+          <!-- CCTV Copilot Action Center -->
+          <div id="cctv-copilot-card" class="copilot-card hidden">
+            <div class="copilot-card-header">
+              <i data-lucide="alert-triangle"></i>
+              <span id="copilot-camera-title">Selected CCTV Copilot Analysis</span>
+            </div>
+            <div class="copilot-card-body">
+              <p id="copilot-analysis-text"></p>
+              <h5>Recommended Actions:</h5>
+              <ul id="copilot-actions-list"></ul>
+
+              <!-- HITL Gate Checkpoint -->
+              <div class="hitl-gate-box">
+                <div class="hitl-header">
+                  <i data-lucide="fingerprint"></i>
+                  <span>HUMAN-IN-THE-LOOP SAFETY GATE</span>
+                </div>
+                <div class="hitl-body">
+                  <div class="draft-wrapper">
+                    <h6>Bilingual Public Screen Warning:</h6>
+                    <p class="draft-announcement">
+                      <strong>EN:</strong> <span id="announcement-en"></span><br>
+                      <strong>ES:</strong> <span id="announcement-es"></span>
+                    </p>
+                  </div>
+                  
+                  <div class="approval-checkbox-wrapper">
+                    <input type="checkbox" id="hitl-auth-check">
+                    <label for="hitl-auth-check" class="warning-checkbox-label">
+                      Confirm visual feed verified. Authorize immediate dispatch and warning broadcast.
+                    </label>
+                  </div>
+                  <button id="btn-execute-action" class="btn-danger full-width disabled" disabled>
+                    <i data-lucide="megaphone"></i> Execute Verified Action
+                  </button>
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+          <!-- System Logs / Live Broadcast Audit -->
+          <div class="broadcast-logs-section">
+            <h4>Security Broadcast Log</h4>
+            <div id="broadcast-audit-log" class="audit-log">
+              <div class="audit-empty">[No broadcast alerts deployed during this shift]</div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <script src="client.js"></script>
+  <script>
+    // Initialize Lucide icons on document load
+    lucide.createIcons();
+  </script>
+</body>
+</html>

@@ -1,0 +1,1089 @@
+/* ==========================================================================
+   VENUECORE // FIFA WORLD CUP 2026 PREMIUM DESIGN SYSTEM
+   ========================================================================== */
+
+:root {
+  --font-family-body: 'Inter', sans-serif;
+  --font-family-display: 'Outfit', sans-serif;
+
+  /* Colors */
+  --bg-primary: #0a0d14;
+  --bg-secondary: #121622;
+  --bg-tertiary: #191f30;
+  --accent-neon: #00e575; /* Premium Green */
+  --accent-info: #00c2ff; /* Tech Blue */
+  --accent-warn: #ffb300; /* Alert Gold */
+  --accent-danger: #ff3344; /* Emergency Red */
+  
+  --text-main: #f5f6f9;
+  --text-muted: #8d97b0;
+  --border-glow: rgba(255, 255, 255, 0.06);
+  --border-hover: rgba(0, 229, 117, 0.25);
+  --glow-shadow: 0 0 15px rgba(0, 229, 117, 0.15);
+  --shadow-dark: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+  
+  --radius-lg: 16px;
+  --radius-md: 10px;
+  --radius-sm: 6px;
+}
+
+/* Base Styles & Resets */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: var(--bg-primary);
+  color: var(--text-main);
+  font-family: var(--font-family-body);
+  -webkit-font-smoothing: antialiased;
+  line-height: 1.5;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg-primary);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--bg-tertiary);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--accent-neon);
+}
+
+/* Header */
+.app-header {
+  height: 64px;
+  background-color: var(--bg-secondary);
+  border-bottom: 1px solid var(--border-glow);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 24px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+}
+
+.header-left, .header-right {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.logo-badge {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.fifa-pill {
+  background: linear-gradient(135deg, #df2a51, #a30026);
+  color: white;
+  font-family: var(--font-family-display);
+  font-weight: 800;
+  font-size: 10px;
+  padding: 3px 8px;
+  border-radius: 20px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.logo-text {
+  font-family: var(--font-family-display);
+  font-size: 18px;
+  font-weight: 500;
+  letter-spacing: 0.5px;
+  color: #fff;
+}
+
+.logo-text strong {
+  color: var(--accent-neon);
+  font-weight: 800;
+}
+
+.stadium-badge, .time-badge {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--bg-tertiary);
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 13px;
+  color: var(--text-muted);
+  border: 1px solid var(--border-glow);
+}
+
+.stadium-badge i, .time-badge i {
+  width: 14px;
+  height: 14px;
+  color: var(--accent-neon);
+}
+
+/* Status Pill */
+.status-pill {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.status-loading {
+  background: rgba(255, 179, 0, 0.1);
+  color: var(--accent-warn);
+  border: 1px solid rgba(255, 179, 0, 0.2);
+}
+
+.status-active {
+  background: rgba(0, 229, 117, 0.1);
+  color: var(--accent-neon);
+  border: 1px solid rgba(0, 229, 117, 0.2);
+}
+
+.status-mock {
+  background: rgba(0, 194, 255, 0.1);
+  color: var(--accent-info);
+  border: 1px solid rgba(0, 194, 255, 0.2);
+}
+
+.pulse-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: currentColor;
+  animation: pulse-glow 1.5s infinite;
+}
+
+@keyframes pulse-glow {
+  0% { transform: scale(0.85); opacity: 0.6; }
+  50% { transform: scale(1.15); opacity: 1; }
+  100% { transform: scale(0.85); opacity: 0.6; }
+}
+
+/* Main Dashboard Grid */
+.dashboard-grid {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 380px 1fr;
+  overflow: hidden;
+  height: calc(100vh - 64px);
+}
+
+.dashboard-col {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+  border-right: 1px solid var(--border-glow);
+}
+
+.col-header {
+  padding: 16px 20px;
+  background-color: var(--bg-secondary);
+  border-bottom: 1px solid var(--border-glow);
+  display: flex;
+  flex-direction: column;
+}
+
+.col-header .header-icon {
+  width: 20px;
+  height: 20px;
+  color: var(--accent-neon);
+  margin-bottom: 4px;
+}
+
+.col-header h2 {
+  font-family: var(--font-family-display);
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+}
+
+.col-header .subtitle {
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+/* ==================== COLUMN 1: FAN SIMULATOR ==================== */
+.fan-simulator-container {
+  background: linear-gradient(180deg, var(--bg-primary) 0%, #0d121c 100%);
+  align-items: center;
+  justify-content: flex-start;
+  padding: 16px 0;
+  overflow-y: auto;
+}
+
+.phone-wrapper {
+  width: 340px;
+  height: 640px;
+  background: #000;
+  border-radius: 40px;
+  padding: 10px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.8), 0 0 2px 2px rgba(255,255,255,0.1) inset;
+  position: relative;
+  display: flex;
+}
+
+.phone-screen {
+  flex: 1;
+  background-color: #0b0c10;
+  border-radius: 32px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  border: 1px solid #1f2025;
+}
+
+.simulator-header {
+  height: 28px;
+  background-color: #12131a;
+  padding: 0 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 9px;
+  color: var(--text-muted);
+  border-bottom: 1px solid var(--border-glow);
+}
+
+.carrier {
+  font-weight: 700;
+  font-family: var(--font-family-display);
+  letter-spacing: 0.3px;
+}
+
+.signal-icons {
+  display: flex;
+  gap: 4px;
+}
+
+.mini-icon {
+  width: 10px;
+  height: 10px;
+}
+
+/* App Body inside Simulator */
+.app-body {
+  flex: 1;
+  padding: 16px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.app-welcome h3 {
+  font-family: var(--font-family-display);
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--text-main);
+}
+
+.app-welcome p {
+  font-size: 11px;
+  color: var(--text-muted);
+  line-height: 1.4;
+}
+
+/* Inputs & Form Elements */
+.form-section {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.form-row {
+  display: flex;
+  gap: 8px;
+}
+
+.form-section.half {
+  flex: 1;
+}
+
+.input-label {
+  font-size: 10px;
+  font-weight: 600;
+  color: var(--accent-info);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.input-label i {
+  width: 12px;
+  height: 12px;
+}
+
+.form-input {
+  background-color: #13151b;
+  border: 1px solid var(--border-glow);
+  color: #fff;
+  padding: 8px 10px;
+  border-radius: var(--radius-sm);
+  font-size: 12px;
+  font-family: var(--font-family-body);
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.form-input:focus {
+  border-color: var(--accent-info);
+}
+
+/* Buttons */
+.btn-primary {
+  background: linear-gradient(135deg, var(--accent-neon), #00b050);
+  color: #000;
+  border: none;
+  padding: 10px;
+  border-radius: var(--radius-md);
+  font-family: var(--font-family-display);
+  font-weight: 700;
+  font-size: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  cursor: pointer;
+  box-shadow: var(--glow-shadow);
+  transition: transform 0.2s, opacity 0.2s;
+}
+
+.btn-primary:hover {
+  transform: translateY(-1px);
+  opacity: 0.95;
+}
+
+.btn-primary i {
+  width: 14px;
+  height: 14px;
+}
+
+/* RAG Guidance output */
+.route-output-box {
+  background-color: #131720;
+  border: 1px dashed var(--border-glow);
+  border-radius: var(--radius-md);
+  padding: 12px;
+  font-size: 11.5px;
+  line-height: 1.5;
+  color: var(--text-main);
+  min-height: 150px;
+  overflow-y: auto;
+}
+
+.route-output-box .empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-muted);
+  text-align: center;
+  height: 140px;
+}
+
+.route-output-box .empty-state i {
+  width: 24px;
+  height: 24px;
+  margin-bottom: 8px;
+  color: var(--bg-tertiary);
+}
+
+.route-output-box p {
+  margin-bottom: 8px;
+}
+
+.route-output-box ol {
+  padding-left: 16px;
+  margin-bottom: 8px;
+}
+
+.route-output-box li {
+  margin-bottom: 6px;
+}
+
+.route-output-box em {
+  display: block;
+  font-size: 9.5px;
+  color: var(--accent-neon);
+  margin-top: 10px;
+  border-top: 1px solid var(--border-glow);
+  padding-top: 6px;
+}
+
+.safety-banner-mini {
+  background: rgba(255, 51, 68, 0.08);
+  border: 1px solid rgba(255, 51, 68, 0.15);
+  color: rgba(255, 100, 110, 0.95);
+  font-size: 9px;
+  padding: 8px;
+  border-radius: var(--radius-sm);
+  display: flex;
+  gap: 6px;
+  align-items: flex-start;
+}
+
+.safety-banner-mini i {
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+}
+
+/* ==================== COLUMN 2: COMMAND DASHBOARD ==================== */
+.control-room-container {
+  background-color: var(--bg-primary);
+  display: flex;
+  flex-direction: column;
+}
+
+.cctv-grid-wrapper {
+  padding: 16px 20px;
+  background-color: var(--bg-secondary);
+  border-bottom: 1px solid var(--border-glow);
+}
+
+.section-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.section-title i {
+  width: 16px;
+  height: 16px;
+  color: var(--accent-neon);
+}
+
+.section-title h3 {
+  font-family: var(--font-family-display);
+  font-size: 13px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.cctv-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+}
+
+/* CCTV Feed Card */
+.cctv-card {
+  background-color: var(--bg-tertiary);
+  border: 1px solid var(--border-glow);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.cctv-card:hover {
+  border-color: var(--border-hover);
+  transform: translateY(-2px);
+}
+
+.cctv-card.selected {
+  border-color: var(--accent-neon);
+  box-shadow: var(--glow-shadow);
+}
+
+.cctv-video-sim {
+  height: 90px;
+  background-color: #090b10;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.cctv-overlay-info {
+  position: absolute;
+  top: 6px;
+  left: 6px;
+  right: 6px;
+  display: flex;
+  justify-content: space-between;
+  font-size: 9px;
+  font-family: var(--font-family-display);
+  font-weight: 600;
+  background: rgba(0,0,0,0.6);
+  padding: 2px 6px;
+  border-radius: 4px;
+}
+
+.cctv-location {
+  color: #fff;
+}
+
+.cctv-rec {
+  color: var(--accent-danger);
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.cctv-rec-dot {
+  width: 5px;
+  height: 5px;
+  background-color: currentColor;
+  border-radius: 50%;
+  animation: pulse-glow 1s infinite;
+}
+
+.cctv-video-content {
+  color: var(--text-muted);
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  font-weight: 700;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.cctv-video-content i {
+  width: 18px;
+  height: 18px;
+}
+
+.cctv-status-row {
+  padding: 6px 10px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 10px;
+  border-top: 1px solid var(--border-glow);
+}
+
+.cctv-headcount {
+  color: var(--text-muted);
+}
+
+.cctv-headcount strong {
+  color: #fff;
+}
+
+.cctv-badge {
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-weight: 700;
+  font-size: 8.5px;
+}
+
+.cctv-badge.normal {
+  background-color: rgba(0, 229, 117, 0.15);
+  color: var(--accent-neon);
+}
+
+.cctv-badge.alert {
+  background-color: rgba(255, 51, 68, 0.15);
+  color: var(--accent-danger);
+  animation: pulse-glow 1s infinite;
+}
+
+/* Split Section: Radio Chatter & Copilot Decision */
+.ops-split-grid {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 1fr 1.1fr;
+  overflow: hidden;
+}
+
+.panel {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+  border-right: 1px solid var(--border-glow);
+}
+
+.panel:last-child {
+  border-right: none;
+}
+
+.panel-header {
+  padding: 14px 20px;
+  background-color: var(--bg-secondary);
+  border-bottom: 1px solid var(--border-glow);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.title-with-icon {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.title-with-icon i {
+  width: 16px;
+  height: 16px;
+}
+
+.title-with-icon h3 {
+  font-family: var(--font-family-display);
+  font-size: 13px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.btn-secondary {
+  background: var(--bg-tertiary);
+  color: var(--text-main);
+  border: 1px solid var(--border-glow);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 600;
+  transition: all 0.2s;
+}
+
+.btn-secondary:hover {
+  background-color: var(--accent-neon);
+  color: #000;
+  border-color: var(--accent-neon);
+}
+
+.btn-small {
+  padding: 6px 12px;
+  font-size: 11px;
+  border-radius: 20px;
+}
+
+.btn-small i {
+  width: 12px;
+  height: 12px;
+}
+
+/* Radio Logs Streams */
+.radio-logs-container {
+  flex: 1;
+  overflow-y: auto;
+  padding: 12px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  background-color: #080a0e;
+}
+
+.radio-log-card {
+  padding: 8px 12px;
+  border-radius: var(--radius-sm);
+  background-color: var(--bg-secondary);
+  border: 1px solid var(--border-glow);
+  font-size: 11.5px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.radio-header-meta {
+  display: flex;
+  justify-content: space-between;
+  font-size: 10px;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.log-time {
+  font-family: monospace;
+}
+
+.log-channel {
+  padding: 1px 6px;
+  border-radius: 4px;
+  font-size: 9px;
+  text-transform: uppercase;
+}
+
+.channel-security { background-color: rgba(255, 51, 68, 0.12); color: #ff6b77; }
+.channel-guest_services { background-color: rgba(0, 194, 255, 0.12); color: #5ce1e6; }
+.channel-facilities { background-color: rgba(255, 179, 0, 0.12); color: #ffbd59; }
+.channel-medical { background-color: rgba(220, 53, 220, 0.12); color: #ff66cc; }
+
+.log-msg {
+  color: var(--text-main);
+  line-height: 1.4;
+}
+
+.log-sender {
+  color: #fff;
+  font-weight: 600;
+}
+
+/* Radio log inputs */
+.log-simulator-inputs {
+  padding: 12px 16px;
+  background-color: var(--bg-secondary);
+  border-top: 1px solid var(--border-glow);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.log-simulator-inputs h4 {
+  font-size: 10px;
+  font-weight: 600;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  letter-spacing: 0.5px;
+}
+
+.sim-row {
+  display: flex;
+  gap: 8px;
+}
+
+.sim-input {
+  background-color: var(--bg-primary);
+  border: 1px solid var(--border-glow);
+  color: #fff;
+  font-size: 11px;
+  border-radius: var(--radius-sm);
+  padding: 6px 10px;
+  outline: none;
+}
+
+.sim-input.select {
+  width: 110px;
+}
+
+.sim-input.text {
+  flex: 1;
+}
+
+.sim-input.full {
+  flex: 1;
+}
+
+.btn-accent {
+  background-color: var(--accent-info);
+  border: none;
+  color: #000;
+  padding: 6px 12px;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.btn-accent i {
+  width: 12px;
+  height: 12px;
+}
+
+/* Decision Support Pane Details */
+.brief-box {
+  background-color: #11141d;
+  border: 1px solid var(--border-glow);
+  border-radius: var(--radius-md);
+  margin: 16px 20px 10px;
+  padding: 12px;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.brief-box .empty-state {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  color: var(--text-muted);
+  height: 48px;
+}
+
+.brief-box .empty-state i {
+  width: 16px;
+  height: 16px;
+}
+
+.brief-content h5 {
+  color: var(--accent-neon);
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 4px;
+}
+
+.brief-text {
+  margin-bottom: 8px;
+  color: var(--text-main);
+}
+
+.incident-stats-row {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.incident-pill {
+  font-size: 10px;
+  padding: 2px 8px;
+  border-radius: 12px;
+  background-color: var(--bg-tertiary);
+  border: 1px solid var(--border-glow);
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.incident-pill.danger {
+  border-color: rgba(255,51,68,0.3);
+  color: #ff6b77;
+}
+
+.brief-critical-list {
+  margin-top: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  border-top: 1px solid var(--border-glow);
+  padding-top: 8px;
+}
+
+.brief-critical-item {
+  display: flex;
+  justify-content: space-between;
+  font-size: 11px;
+}
+
+.critical-sev-label {
+  font-weight: 700;
+  color: var(--accent-danger);
+}
+
+/* Copilot Card Details */
+.copilot-card {
+  background-color: rgba(255, 179, 0, 0.05);
+  border: 1px solid rgba(255, 179, 0, 0.2);
+  border-radius: var(--radius-md);
+  margin: 0 20px 16px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.copilot-card.hidden {
+  display: none;
+}
+
+.copilot-card-header {
+  background-color: rgba(255, 179, 0, 0.15);
+  padding: 8px 12px;
+  font-family: var(--font-family-display);
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--accent-warn);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.copilot-card-header i {
+  width: 14px;
+  height: 14px;
+}
+
+.copilot-card-body {
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+#copilot-analysis-text {
+  font-size: 12px;
+  color: var(--text-main);
+  line-height: 1.4;
+}
+
+.copilot-card-body h5 {
+  font-size: 10.5px;
+  color: var(--accent-warn);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+#copilot-actions-list {
+  font-size: 11.5px;
+  padding-left: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  color: var(--text-main);
+}
+
+/* HITL checkpoint styles */
+.hitl-gate-box {
+  background-color: rgba(255, 51, 68, 0.04);
+  border: 1px solid rgba(255, 51, 68, 0.15);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  margin-top: 6px;
+}
+
+.hitl-header {
+  background-color: rgba(255, 51, 68, 0.15);
+  color: #ff6b77;
+  font-family: var(--font-family-display);
+  font-weight: 700;
+  font-size: 10px;
+  letter-spacing: 0.8px;
+  padding: 6px 12px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.hitl-header i {
+  width: 12px;
+  height: 12px;
+}
+
+.hitl-body {
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.draft-wrapper h6 {
+  font-size: 9px;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  margin-bottom: 2px;
+}
+
+.draft-announcement {
+  font-size: 11px;
+  background-color: rgba(0,0,0,0.3);
+  padding: 8px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-glow);
+  color: var(--text-main);
+  font-style: italic;
+  line-height: 1.4;
+}
+
+.approval-checkbox-wrapper {
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+  margin: 4px 0;
+}
+
+.approval-checkbox-wrapper input[type="checkbox"] {
+  margin-top: 3px;
+  accent-color: var(--accent-danger);
+  cursor: pointer;
+}
+
+.warning-checkbox-label {
+  font-size: 10px;
+  color: #ff9da4;
+  line-height: 1.3;
+  cursor: pointer;
+}
+
+.btn-danger {
+  background-color: var(--accent-danger);
+  color: #fff;
+  border: none;
+  padding: 8px 12px;
+  border-radius: var(--radius-sm);
+  font-weight: 700;
+  font-family: var(--font-family-display);
+  font-size: 11.5px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  transition: background-color 0.2s;
+}
+
+.btn-danger:hover:not(:disabled) {
+  background-color: #e02233;
+}
+
+.btn-danger.disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.full-width {
+  width: 100%;
+}
+
+/* Broadcast Logs Audit List */
+.broadcast-logs-section {
+  padding: 0 20px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  flex: 1;
+  min-height: 80px;
+  overflow-y: auto;
+}
+
+.broadcast-logs-section h4 {
+  font-size: 10px;
+  font-weight: 600;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  letter-spacing: 0.5px;
+}
+
+.audit-log {
+  background-color: #07090e;
+  border: 1px solid var(--border-glow);
+  border-radius: var(--radius-sm);
+  padding: 8px;
+  font-family: monospace;
+  font-size: 10.5px;
+  overflow-y: auto;
+  flex: 1;
+}
+
+.audit-empty {
+  color: var(--text-muted);
+  text-align: center;
+  font-style: italic;
+  padding: 10px 0;
+}
+
+.audit-entry {
+  color: var(--accent-neon);
+  margin-bottom: 6px;
+  border-bottom: 1px dashed rgba(255,255,255,0.03);
+  padding-bottom: 4px;
+}
+
+.audit-time {
+  color: var(--text-muted);
+}
